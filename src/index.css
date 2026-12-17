@@ -62,3 +62,182 @@
 .marquee-wrapper:hover .marquee-track {
   animation-play-state: paused;
 }
+
+@keyframes hero-parade-scroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero-parade-track {
+  display: flex;
+  width: max-content;
+  animation: hero-parade-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.hero-parade-wrapper:hover .hero-parade-track {
+  animation-duration: 56s;
+}
+
+@keyframes hero-float-a {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes hero-float-b {
+  0%, 100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.animate-hero-float-a {
+  animation: hero-float-a 4.4s ease-in-out infinite;
+}
+
+.animate-hero-float-b {
+  animation: hero-float-b 5.2s ease-in-out infinite;
+}
+
+@keyframes circuit-dash {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-circuit-dash {
+  stroke-dasharray: 28 212;
+  animation: circuit-dash 4.5s linear infinite;
+}
+
+@keyframes hero-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-fade-up {
+  animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.animate-hero-ken-burns {
+  animation: hero-ken-burns 9s ease-out infinite alternate;
+}
+
+@keyframes bg-orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.08);
+    opacity: 0.75;
+  }
+}
+
+.animate-bg-orb {
+  animation: bg-orb-drift 10s ease-in-out infinite;
+}
+
+@keyframes aurora-wave {
+  0%, 100% {
+    transform: translate3d(-4%, 0, 0) rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -10px, 0) rotate(2deg) scale(1.06);
+  }
+}
+
+.animate-aurora-wave {
+  animation: aurora-wave 12s ease-in-out infinite;
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(10px, -18px, 0) rotate(12deg);
+    opacity: 0.85;
+  }
+}
+
+.animate-particle {
+  animation: particle-float 7s ease-in-out infinite;
+}
+
+@keyframes loader-bar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-loader-bar {
+  transform-origin: left;
+  animation: loader-bar 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-fade-up,
+  .animate-hero-ken-burns,
+  .animate-circuit-dash,
+  .animate-hero-float-a,
+  .animate-hero-float-b,
+  .animate-bg-orb,
+  .animate-aurora-wave,
+  .animate-particle,
+  .animate-loader-bar,
+  .hero-parade-track,
+  .marquee-track {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

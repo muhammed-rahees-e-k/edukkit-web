@@ -6,6 +6,7 @@ import { buildWhatsAppUrl } from "./data/edukkitData";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import EnquiryModal from "./components/EnquiryModal";
+import PageLoader from "./components/PageLoader";
 
 import HomePage from "./pages/HomePage";
 import ProductsPage from "./pages/ProductsPage";
@@ -26,7 +27,39 @@ function ScrollToTop() {
   return null;
 }
 
+function ScrollRevealObserver({ ready }) {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    if (!ready) return undefined;
+    const targets = new Set(document.querySelectorAll(".reveal-on-scroll"));
+    document.querySelectorAll("main section:not(:first-child)").forEach((el) => {
+      el.classList.add("reveal-on-scroll");
+      targets.add(el);
+    });
+    if (!targets.size) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname, ready]);
+
+  return null;
+}
+
 export default function App() {
+  const [loading, setLoading] = useState(true);
   const [enquiryState, setEnquiryState] = useState({
     isOpen: false,
     initialData: null,
@@ -43,7 +76,9 @@ export default function App() {
   return (
     <LanguageProvider>
       <BrowserRouter>
+        {loading && <PageLoader onDone={() => setLoading(false)} />}
         <ScrollToTop />
+        <ScrollRevealObserver ready={!loading} />
         <div className="flex min-h-screen flex-col bg-[#F7F9FF] text-[#11194A]">
           <Navbar onOpenEnquiry={openEnquiry} />
 

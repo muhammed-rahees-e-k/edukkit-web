@@ -197,6 +197,102 @@ export const CATEGORIES = [
 
 export const PRODUCTS = [
   {
+    id: "junior-automation-kit",
+    sku: "EDK-AU-101",
+    name: "Junior Automation Kit",
+    category: "Automation",
+    level: "Beginner",
+    ageGroup: "Ages 8+",
+    price: "₹1,499",
+    status: "Available • Enquiry Open",
+    image: "/images/hero-kit.jpg",
+    shortDesc:
+      "A beginner-friendly automation learning kit designed to introduce young learners to basic electronics, sensors, circuits, and automation through exciting hands-on projects.",
+    overview:
+      "A beginner-friendly automation learning kit designed to introduce young learners to basic electronics, sensors, circuits, and automation through exciting hands-on projects.",
+    outcomes: [
+      "Understand basic electronics, sensors, and simple automation logic",
+      "Build safe, solderless circuits with lights, buzzers, and triggers",
+      "Gain hands-on confidence with real-world STEM mini-projects",
+    ],
+    components: [
+      "Solderless Breadboard & Power Module",
+      "Light, Motion & Proximity Sensors",
+      "Assorted LEDs, Buzzer, Resistors & Jumper Wires",
+      "Illustrated Step-by-Step Project Guide",
+    ],
+    specs: {
+      "Power Supply": "5V USB / 9V Battery",
+      "Soldering Required": "No (Beginner Safe)",
+      "Learning Focus": "Sensors, Circuits & Automation",
+    },
+    safety: "Low-voltage DC operation (5V–9V). Adult supervision recommended for ages under 10.",
+  },
+  {
+    id: "otto-robot-kit",
+    sku: "EDK-RB-201",
+    name: "Otto Robot Kit",
+    category: "Robotics",
+    level: "Beginner – Intermediate",
+    ageGroup: "Ages 10+",
+    price: "₹2,799",
+    status: "Available • Enquiry Open",
+    image: "/images/otto-robot-kit.jpg",
+    shortDesc:
+      "Build your own interactive walking robot with the Otto Robot Kit. Learn robotics, servo motor control, programming, and basic mechanical movements through practical assembly.",
+    overview:
+      "Build your own interactive walking robot with the Otto Robot Kit. Learn robotics, servo motor control, programming, and basic mechanical movements through practical assembly.",
+    outcomes: [
+      "Assemble a bipedal walking robot body and mechanical joints",
+      "Calibrate and control multiple SG90 servo motors",
+      "Program walking gaits, dances, and obstacle responses",
+    ],
+    components: [
+      "3D/Molded Otto Robot Body & Leg Parts",
+      "4x Micro Servo Motors (SG90) & Mounting Hardware",
+      "Microcontroller Shield + Ultrasonic Sensor + Buzzer",
+      "USB Cable, Battery Pack & Assembly Manual",
+    ],
+    specs: {
+      "Actuators": "4x Servo Motors (Bipedal Motion)",
+      "Programming": "Block-Based & Arduino C/C++",
+      "Learning Focus": "Robotics, Servos & Mechanical Motion",
+    },
+    safety: "Ensure servo horns are centered before powering on to prevent mechanical binding.",
+  },
+  {
+    id: "soccer-robot-kit",
+    sku: "EDK-RB-302",
+    name: "Soccer Robot Kit",
+    category: "Robotics",
+    level: "Intermediate",
+    ageGroup: "Ages 11+",
+    price: "₹3,299",
+    status: "Available • Enquiry Open",
+    image: "/images/soccer-robot-kit.jpg",
+    shortDesc:
+      "Build and control your own soccer-playing robot. Explore robotics, motor control, wireless operation, and mechanical design through an exciting robot football experience.",
+    overview:
+      "Build and control your own soccer-playing robot. Explore robotics, motor control, wireless operation, and mechanical design through an exciting robot football experience.",
+    outcomes: [
+      "Design and assemble a high-agility soccer robot chassis with ball-pusher/kicker",
+      "Wire DC gear motors and motor drivers for fast directional control",
+      "Operate the robot wirelessly for team robot football matches",
+    ],
+    components: [
+      "Soccer Robot Chassis + Front Dribbler/Kicker Bumper",
+      "High-Torque BO Gear Motors, Wheels & Motor Driver",
+      "Wireless Controller / Bluetooth Module & Battery Pack",
+      "Fasteners, Mini Football & Competition Setup Guide",
+    ],
+    specs: {
+      Drive: "High-Agility Differential Drive",
+      Control: "Wireless / Bluetooth Remote Control",
+      "Learning Focus": "Motor Control, Wireless & Mechanical Design",
+    },
+    safety: "Keep fingers clear of rotating wheels and gears during testing and matches.",
+  },
+  {
     id: "electronics-explorer-kit",
     sku: "EDK-EL-101",
     name: "Edukkit Electronics Explorer Kit",

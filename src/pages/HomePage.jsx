@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -22,149 +23,223 @@ import {
   COURSES,
 } from "../data/edukkitData";
 import ProductCard from "../components/ProductCard";
+import RoboticsHeroShowcase from "../components/RoboticsHeroShowcase";
 
 const HERO_HIGHLIGHTS = [
   {
     icon: Cpu,
     title: "DIY Electronics",
     subtitle: "Solderless & Arduino Kits",
-    circleBg: "bg-[#1E2B8F] text-[#F2C92E]",
+    circleBg: "bg-gradient-to-br from-[#2EB3E8] to-[#0B5CD6] text-white",
   },
   {
     icon: Bot,
     title: "Robotics & IoT",
     subtitle: "Build & Code Real Systems",
-    circleBg: "bg-[#1F9D68] text-white",
+    circleBg: "bg-gradient-to-br from-[#7C3AED] to-[#CC1FFF] text-white",
   },
   {
     icon: GraduationCap,
     title: "Schools & Colleges",
     subtitle: "Hands-On STEM Workshops",
-    circleBg: "bg-[#1E2B8F] text-[#F2C92E]",
+    circleBg: "bg-gradient-to-br from-[#FFD233] to-[#FF8A18] text-[#0A1A4A]",
   },
   {
     icon: MessageCircle,
     title: "Guided Support",
     subtitle: "Step-by-Step Manuals",
-    circleBg: "bg-[#1F9D68] text-white",
+    circleBg: "bg-gradient-to-br from-[#22B573] to-[#148F57] text-white",
   },
 ];
 
 export default function HomePage({ onOpenEnquiry }) {
   const { lang } = useLanguage();
   const copy = SITE_COPY[lang];
+  const heroRef = useRef(null);
+  const targetRef = useRef({ nx: 0, ny: 0, scrollY: 0 });
+  const [parallax, setParallax] = useState({ nx: 0, ny: 0, scrollY: 0 });
+
+  useEffect(() => {
+    let rafId;
+    const onScroll = () => {
+      targetRef.current.scrollY = Math.min(window.scrollY || 0, 500);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const tick = () => {
+      setParallax((prev) => {
+        const dx = targetRef.current.nx - prev.nx;
+        const dy = targetRef.current.ny - prev.ny;
+        const ds = targetRef.current.scrollY - prev.scrollY;
+        if (Math.abs(dx) < 0.001 && Math.abs(dy) < 0.001 && Math.abs(ds) < 0.2) {
+          return prev;
+        }
+        return {
+          nx: prev.nx + dx * 0.09,
+          ny: prev.ny + dy * 0.09,
+          scrollY: prev.scrollY + ds * 0.14,
+        };
+      });
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const handleHeroMouseMove = (e) => {
+    const rect = heroRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    targetRef.current.nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    targetRef.current.ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+  };
+
+  const handleHeroMouseLeave = () => {
+    targetRef.current.nx = 0;
+    targetRef.current.ny = 0;
+  };
 
   return (
     <div>
-      {/* 1. CURVED ROYAL-BLUE HERO SECTION (Matching Reference Layout in Logo Colours) */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#16206E] via-[#1E2B8F] to-[#2B3EC4] pb-28 pt-10 text-white sm:pb-36 sm:pt-16">
-        {/* Subtle decorative glow */}
-        <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#F2C92E]/10 blur-3xl" />
-        <div className="pointer-events-none absolute right-0 top-10 h-96 w-96 rounded-full bg-[#5C73FF]/20 blur-3xl" />
+      {/* 1. CLEAN CENTERED STEM HERO SECTION WITH WIDE BOTTOM STUDENTS ROBOTICS PNG */}
+      <section
+        ref={heroRef}
+        onMouseMove={handleHeroMouseMove}
+        onMouseLeave={handleHeroMouseLeave}
+        className="relative overflow-hidden bg-gradient-to-b from-white via-[#F5F9FF] to-[#EAF1FF] pb-12 pt-6 text-[#0B173D] sm:pb-16 sm:pt-8 lg:pt-10"
+      >
+        {/* Rich Faded Animated Background: Aurora Waves, Circuit Matrix & Floating Tech Particles */}
+        <div
+          className="pointer-events-none absolute inset-0 overflow-hidden will-change-transform"
+          style={{
+            transform: `translate3d(${parallax.nx * -10}px, ${parallax.ny * -6 + parallax.scrollY * 0.12}px, 0)`,
+          }}
+        >
+          {/* Faded radial-masked dot grid */}
+          <div
+            className="absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_82%)]"
+            style={{
+              backgroundImage:
+                "radial-gradient(rgba(11, 70, 184, 0.24) 1.3px, transparent 1.3px)",
+              backgroundSize: "26px 26px",
+            }}
+          />
 
-        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          {/* Left Copy & CTAs */}
-          <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1.5 text-xs font-bold text-[#F2C92E] ring-1 ring-white/20 backdrop-blur-xs">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>{copy.heroBadge}</span>
-            </span>
+          {/* Drifting Aurora Gradient Ribbon */}
+          <div className="animate-aurora-wave absolute -left-1/4 -top-24 h-72 w-[150%] rounded-[100%] bg-gradient-to-r from-[#2EB3E8]/18 via-[#7C3AED]/14 to-[#FFD233]/18 blur-3xl" />
 
-            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
-              {copy.heroTitle}
-            </h1>
+          {/* Faded drifting logo-color ambient glows */}
+          <div className="animate-bg-orb absolute -left-20 -top-10 h-80 w-80 rounded-full bg-[#2EB3E8]/22 blur-3xl" />
+          <div
+            className="animate-bg-orb absolute -right-20 top-0 h-80 w-80 rounded-full bg-[#7C3AED]/18 blur-3xl"
+            style={{ animationDelay: "3s" }}
+          />
+          <div
+            className="animate-bg-orb absolute left-1/3 top-6 h-64 w-64 rounded-full bg-[#FFD233]/18 blur-3xl"
+            style={{ animationDelay: "5.5s" }}
+          />
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E2E8FF] sm:text-lg">
-              {copy.heroSubtitle}
-            </p>
+          {/* Floating Faded Tech Micro-Particles */}
+          <span className="animate-particle absolute left-[12%] top-[18%] text-lg font-bold text-[#2EB3E8]/45">
+            +
+          </span>
+          <span
+            className="animate-particle absolute left-[22%] top-[34%] h-2.5 w-2.5 rounded-full border-2 border-[#0B46B8]/40"
+            style={{ animationDelay: "1.2s" }}
+          />
+          <span
+            className="animate-particle absolute right-[14%] top-[20%] text-base font-bold text-[#7C3AED]/45"
+            style={{ animationDelay: "2.4s" }}
+          >
+            ◇
+          </span>
+          <span
+            className="animate-particle absolute right-[24%] top-[36%] h-2.5 w-2.5 rounded-full bg-[#FFD233]/45"
+            style={{ animationDelay: "3.6s" }}
+          />
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Link
-                to="/products"
-                className="inline-flex items-center gap-2 rounded-full bg-[#F2C92E] px-7 py-3.5 text-sm font-bold text-[#11194A] shadow-lg transition hover:bg-[#f7d659]"
-              >
-                <span>{copy.ctaPrimary}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+          {/* Soft faded animated SVG circuit matrix */}
+          <svg
+            viewBox="0 0 1440 420"
+            className="h-full w-full opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_92%)]"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            <path d="M-20 80 H180 L230 130 H390" fill="none" stroke="#2EB3E8" strokeWidth="1.5" strokeOpacity="0.32" />
+            <path d="M-20 80 H180 L230 130 H390" fill="none" stroke="#0B46B8" strokeWidth="2.2" strokeLinecap="round" className="animate-circuit-dash" />
+            <circle cx="390" cy="130" r="3.5" fill="#2EB3E8" opacity="0.8" />
 
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenEnquiry({
-                    type: "Workshop Proposal",
-                    subject: "Book a STEM / Robotics Workshop",
-                  })
-                }
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#1E2B8F] shadow-lg transition hover:bg-[#EEF1FC]"
-              >
-                <span>{copy.ctaSecondary}</span>
-              </button>
-            </div>
-          </div>
+            <path d="M-20 190 H110 L150 230 H270" fill="none" stroke="#FFD233" strokeWidth="1.5" strokeOpacity="0.3" />
+            <path d="M-20 190 H110 L150 230 H270" fill="none" stroke="#FF951C" strokeWidth="2" strokeLinecap="round" className="animate-circuit-dash" style={{ animationDelay: "1.2s" }} />
+            <circle cx="270" cy="230" r="3" fill="#FF951C" opacity="0.75" />
 
-          {/* Right Overlapping Circular Collage */}
-          <div className="relative mx-auto flex h-[320px] w-full max-w-[440px] items-center justify-center sm:h-[380px] lg:col-span-6 lg:max-w-none">
-            {/* Top-Right Main Circle */}
-            <div className="absolute right-2 top-0 h-52 w-52 overflow-hidden rounded-full border-4 border-[#99B2FF]/45 bg-[#16206E] shadow-2xl sm:right-6 sm:h-64 sm:w-64">
-              <img
-                src="/images/hero-kit.jpg"
-                alt="Edukkit DIY Electronics and Robotics Starter Kit"
-                className="h-full w-full object-cover"
-              />
-            </div>
+            <path d="M1460 100 H1260 L1210 150 H1050" fill="none" stroke="#7C3AED" strokeWidth="1.5" strokeOpacity="0.3" />
+            <path d="M1460 100 H1260 L1210 150 H1050" fill="none" stroke="#7C3AED" strokeWidth="2.2" strokeLinecap="round" className="animate-circuit-dash" style={{ animationDelay: "2s" }} />
+            <circle cx="1050" cy="150" r="3.5" fill="#7C3AED" opacity="0.8" />
 
-            {/* Bottom-Left Overlapping Circle */}
-            <div className="absolute bottom-4 left-2 z-10 h-40 w-40 overflow-hidden rounded-full border-4 border-[#F2C92E]/85 bg-[#16206E] shadow-2xl sm:bottom-2 sm:left-8 sm:h-48 sm:w-48">
-              <img
-                src="/images/stem-workshop.jpg"
-                alt="Edukkit Hands-On STEM Lab"
-                className="h-full w-full object-cover"
-              />
-            </div>
-
-            {/* Bottom-Right Smaller Overlapping Circle */}
-            <div className="absolute bottom-0 right-6 z-20 h-32 w-32 overflow-hidden rounded-full border-4 border-[#6EE7B7]/90 bg-[#16206E] shadow-2xl sm:right-12 sm:h-40 sm:w-40">
-              <img
-                src="/images/robotics-kit.jpg"
-                alt="Edukkit 4WD Robotics Rover Kit"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </div>
+            <path d="M1460 210 H1320 L1275 170 H1150" fill="none" stroke="#22B573" strokeWidth="1.5" strokeOpacity="0.28" />
+            <path d="M1460 210 H1320 L1275 170 H1150" fill="none" stroke="#22B573" strokeWidth="2" strokeLinecap="round" className="animate-circuit-dash" style={{ animationDelay: "3.1s" }} />
+            <circle cx="1150" cy="170" r="3" fill="#22B573" opacity="0.75" />
+          </svg>
         </div>
 
-        {/* Curved Bottom Wave Transition */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 overflow-hidden leading-none">
-          <svg
-            viewBox="0 0 1440 110"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-14 w-full sm:h-24"
-            preserveAspectRatio="none"
+        {/* Centered Headline & Concise Subtitle */}
+        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <h1
+            className="animate-hero-fade-up font-display text-3xl font-bold leading-[1.08] tracking-tight text-[#11194A] sm:text-5xl lg:text-[3.4rem]"
+            style={{ animationDelay: "0ms" }}
           >
-            <path
-              d="M0,32 C360,110 1080,110 1440,32 L1440,110 L0,110 Z"
-              fill="#F7F9FF"
+            Where Young Minds{" "}
+            <span className="bg-gradient-to-r from-[#093B9E] via-[#1D6FE2] to-[#7C3AED] bg-clip-text text-transparent">
+              Build the Future.
+            </span>
+          </h1>
+          <p
+            className="animate-hero-fade-up mx-auto mt-3 max-w-2xl text-sm font-medium leading-relaxed text-[#4A5578] sm:text-base"
+            style={{ animationDelay: "90ms" }}
+          >
+            Hands-on Electronics, Robotics, and STEM learning through creative experiments and
+            real-world DIY kits.
+          </p>
+        </div>
+
+        {/* Full-Width Bottom Anchored Students & Robotics PNG Image */}
+        <div
+          className="animate-hero-fade-up relative z-10 mt-3 w-full will-change-transform sm:mt-4"
+          style={{
+            animationDelay: "120ms",
+            transform: `translate3d(${parallax.nx * 6}px, ${parallax.ny * 3 + parallax.scrollY * -0.02}px, 0)`,
+          }}
+        >
+          <picture>
+            <source media="(min-width: 1024px)" srcSet="/images/hero-students-wide.png" />
+            <img
+              src="/images/hero-students.png"
+              alt="School students collaborating on robotics rover, Arduino circuits, and laptop coding"
+              className="block w-full object-cover object-top drop-shadow-[0_18px_32px_rgba(11,23,61,0.12)] sm:max-h-[460px] lg:max-h-none lg:h-auto"
             />
-          </svg>
+          </picture>
         </div>
       </section>
 
-      {/* FLOATING 4-COLUMN HIGHLIGHT BAR (Straddling Curved Hero Edge) */}
-      <section className="relative z-20 -mt-14 px-4 sm:-mt-20 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl rounded-3xl border border-[#1E2B8F]/10 bg-white px-4 pb-6 pt-2 shadow-xl sm:px-6">
-          <div className="grid grid-cols-1 divide-y divide-[#1E2B8F]/10 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+      {/* FLOATING 4-COLUMN HIGHLIGHT BAR (Compact 2x2 on Mobile, Straddling Hero Edge on Desktop) */}
+      <section className="reveal-on-scroll relative z-20 -mt-5 px-3 sm:-mt-10 sm:px-6 lg:-mt-20 lg:px-8">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-[#1E2B8F]/10 bg-white px-3 py-3 shadow-xl sm:rounded-3xl sm:px-6 sm:py-4 lg:pb-6 lg:pt-2">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#1E2B8F]/10">
             {HERO_HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="flex flex-col items-center px-4 py-4 text-center">
-                  <div className={`-mt-10 mb-3 flex h-16 w-16 items-center justify-center rounded-full shadow-md ring-4 ring-white ${item.circleBg}`}>
-                    <Icon className="h-7 w-7" />
+                <div key={item.title} className="flex flex-col items-center rounded-xl bg-[#F7F9FF]/70 px-2 py-2.5 text-center lg:rounded-none lg:bg-transparent lg:px-4 lg:py-4">
+                  <div className={`mb-2 flex h-10 w-10 items-center justify-center rounded-full shadow-sm ring-2 ring-white lg:-mt-10 lg:mb-3 lg:h-16 lg:w-16 lg:shadow-md lg:ring-4 ${item.circleBg}`}>
+                    <Icon className="h-4 w-4 lg:h-7 lg:w-7" />
                   </div>
-                  <h2 className="font-display text-base font-bold text-[#11194A]">
+                  <h2 className="font-display text-xs font-bold leading-tight text-[#11194A] sm:text-sm lg:text-base">
                     {item.title}
                   </h2>
-                  <p className="mt-0.5 text-xs font-medium text-[#4A5578]">
+                  <p className="mt-0.5 text-[10px] font-medium leading-snug text-[#4A5578] sm:text-xs">
                     {item.subtitle}
                   </p>
                 </div>
@@ -175,7 +250,7 @@ export default function HomePage({ onOpenEnquiry }) {
       </section>
 
       {/* 2. WHO EDUKKIT SERVES */}
-      <section className="bg-[#F7F9FF] py-16 sm:py-20">
+      <section className="reveal-on-scroll bg-[#F7F9FF] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <span className="inline-block rounded-full bg-[#DCF5E8] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#146C43]">
@@ -220,7 +295,7 @@ export default function HomePage({ onOpenEnquiry }) {
       </section>
 
       {/* 2B. HORIZONTAL MOVING SHOWCASE (Transforming Young Minds into Innovators) */}
-      <section className="overflow-hidden border-t border-[#1E2B8F]/10 bg-white py-16 sm:py-20">
+      <section className="reveal-on-scroll overflow-hidden border-t border-[#1E2B8F]/10 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <span className="inline-block rounded-full bg-[#DCF5E8] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#146C43]">
             Learn by Doing
@@ -268,7 +343,7 @@ export default function HomePage({ onOpenEnquiry }) {
       </section>
 
       {/* 3. FEATURED DIY KITS */}
-      <section className="border-y border-[#1E2B8F]/10 bg-white py-16 sm:py-20">
+      <section className="reveal-on-scroll border-y border-[#1E2B8F]/10 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
@@ -302,7 +377,7 @@ export default function HomePage({ onOpenEnquiry }) {
       </section>
 
       {/* 4. FUN & ENRICHING KITS FOR ALL AGES (3-Step + 2-Column Age Cards) */}
-      <section className="bg-[#EEF1FC]/75 bg-grid-pattern py-16 sm:py-20">
+      <section className="reveal-on-scroll bg-[#EEF1FC]/75 bg-grid-pattern py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="font-display text-3xl font-bold tracking-tight text-[#11194A] sm:text-4xl">
@@ -362,10 +437,10 @@ export default function HomePage({ onOpenEnquiry }) {
               <Link
                 key={kit.id}
                 to={kit.to}
-                className={`card-lift group relative flex h-[215px] overflow-hidden rounded-3xl bg-gradient-to-r ${kit.bgClass} shadow-md`}
+                className={`card-lift group relative flex min-h-[195px] overflow-hidden rounded-3xl bg-gradient-to-r ${kit.bgClass} shadow-md sm:h-[215px]`}
               >
                 {/* Left White Badge Card */}
-                <div className="relative z-10 flex w-[52%] items-center p-4 sm:w-[48%] sm:p-5">
+                <div className="relative z-10 flex w-[58%] items-center p-3.5 sm:w-[48%] sm:p-5">
                   <div className="w-full rounded-2xl bg-white p-4 text-center shadow-lg transition group-hover:scale-[1.02]">
                     <p className="font-display text-sm font-bold text-[#11194A]">
                       {kit.age}
@@ -397,17 +472,69 @@ export default function HomePage({ onOpenEnquiry }) {
         </div>
       </section>
 
-      {/* 5. COURSES & WORKSHOPS SPLIT */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      {/* 5. COURSES & WORKSHOPS SPLIT (Light Green with Faded Robotics Animations) */}
+      <section className="reveal-on-scroll relative overflow-hidden border-y border-[#146C43]/10 bg-gradient-to-br from-[#ECFBF3] via-[#DCF5E8] to-[#E6F9EE] py-16 sm:py-20">
+        {/* Faded Animated Robotics & Circuit Background Elements */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          {/* Soft radial-faded dot grid */}
+          <div
+            className="absolute inset-0 opacity-35 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
+            style={{
+              backgroundImage:
+                "radial-gradient(rgba(20, 108, 67, 0.22) 1.2px, transparent 1.2px)",
+              backgroundSize: "26px 26px",
+            }}
+          />
+
+          {/* Faded drifting green ambient glows */}
+          <div className="animate-bg-orb absolute -left-20 top-10 h-72 w-72 rounded-full bg-[#22B573]/20 blur-3xl" />
+          <div
+            className="animate-bg-orb absolute -right-16 bottom-6 h-80 w-80 rounded-full bg-[#10B981]/18 blur-3xl"
+            style={{ animationDelay: "3.5s" }}
+          />
+
+          {/* Faded floating robotics icons & gears */}
+          <div className="animate-particle absolute left-[6%] top-[14%] text-[#146C43]/20">
+            <Bot className="h-12 w-12" />
+          </div>
+          <div
+            className="animate-particle absolute right-[8%] top-[12%] text-[#146C43]/20"
+            style={{ animationDelay: "1.8s" }}
+          >
+            <Cpu className="h-11 w-11" />
+          </div>
+          <div
+            className="animate-particle absolute left-[46%] bottom-[10%] text-[#146C43]/18"
+            style={{ animationDelay: "3.2s" }}
+          >
+            <Wrench className="h-10 w-10" />
+          </div>
+
+          {/* Faded animated SVG circuit traces */}
+          <svg
+            viewBox="0 0 1440 520"
+            className="h-full w-full opacity-35"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            <path d="M-20 120 H190 L240 170 H410" fill="none" stroke="#146C43" strokeWidth="1.5" strokeOpacity="0.25" />
+            <path d="M-20 120 H190 L240 170 H410" fill="none" stroke="#22B573" strokeWidth="2" strokeLinecap="round" className="animate-circuit-dash" />
+            <circle cx="410" cy="170" r="3.5" fill="#22B573" opacity="0.7" />
+
+            <path d="M1460 390 H1250 L1200 340 H1020" fill="none" stroke="#146C43" strokeWidth="1.5" strokeOpacity="0.25" />
+            <path d="M1460 390 H1250 L1200 340 H1020" fill="none" stroke="#146C43" strokeWidth="2" strokeLinecap="round" className="animate-circuit-dash" style={{ animationDelay: "2.2s" }} />
+            <circle cx="1020" cy="340" r="3.5" fill="#146C43" opacity="0.7" />
+          </svg>
+        </div>
+
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <span className="inline-block rounded-full bg-[#DCF5E8] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#146C43]">
+            <span className="inline-block rounded-full bg-white/90 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#146C43] shadow-2xs">
               Courses &amp; Institutional Labs
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold text-[#11194A] sm:text-4xl">
               {copy.labsHeading}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#4A5578]">
+            <p className="mt-3 text-base leading-relaxed text-[#2D4036]">
               Beyond individual kits, Edukkit delivers structured cohort courses, 1-to-2 day school
               & college workshops, and turnkey STEM Lab setups.
             </p>
@@ -416,7 +543,7 @@ export default function HomePage({ onOpenEnquiry }) {
               {COURSES.map((course) => (
                 <div
                   key={course.id}
-                  className="flex items-center justify-between rounded-2xl border border-[#1E2B8F]/10 bg-[#F7F9FF] px-4 py-3.5"
+                  className="flex items-center justify-between rounded-2xl border border-[#146C43]/15 bg-white/90 px-4 py-3.5 shadow-2xs backdrop-blur-xs"
                 >
                   <div>
                     <h3 className="font-display text-base font-bold text-[#11194A]">
@@ -439,14 +566,14 @@ export default function HomePage({ onOpenEnquiry }) {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 to="/workshops"
-                className="inline-flex items-center gap-2 rounded-full bg-[#1E2B8F] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2A3BB5]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1E2B8F] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#2A3BB5]"
               >
                 <GraduationCap className="h-4 w-4 text-[#F2C92E]" />
                 <span>Explore Workshops</span>
               </Link>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 rounded-full border border-[#146C43]/30 bg-[#DCF5E8]/60 px-5 py-3 text-sm font-semibold text-[#146C43] hover:bg-[#DCF5E8]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#146C43]/30 bg-white/90 px-5 py-3 text-sm font-semibold text-[#146C43] shadow-2xs hover:bg-white"
               >
                 <Building2 className="h-4 w-4 text-[#146C43]" />
                 <span>STEM Lab Setup</span>
@@ -455,7 +582,7 @@ export default function HomePage({ onOpenEnquiry }) {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[2rem] border border-[#1E2B8F]/10 bg-[#F7F9FF] p-3 shadow-lg">
+            <div className="overflow-hidden rounded-[2rem] border border-[#146C43]/15 bg-white/90 p-3 shadow-lg">
               <img
                 src="/images/stem-workshop.jpg"
                 alt="Edukkit School STEM and Robotics Lab Workbench"
@@ -468,7 +595,7 @@ export default function HomePage({ onOpenEnquiry }) {
       </section>
 
       {/* 6. WHY EDUKKIT */}
-      <section className="bg-[#F7F9FF] py-16 sm:py-20">
+      <section className="reveal-on-scroll bg-[#F7F9FF] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-widest text-[#1E2B8F]">
@@ -527,7 +654,7 @@ export default function HomePage({ onOpenEnquiry }) {
       </section>
 
       {/* 7. ATTRACTIVE FULL-WIDTH COMMUNITY & BUILDS MOSAIC */}
-      <section className="relative overflow-hidden border-t border-[#1E2B8F]/10 bg-gradient-to-b from-[#D6E3FF] via-[#E8EFFF] to-[#F7F9FF] pt-16 sm:pt-20">
+      <section className="reveal-on-scroll relative overflow-hidden border-t border-[#1E2B8F]/10 bg-gradient-to-b from-[#D6E3FF] via-[#E8EFFF] to-[#F7F9FF] pt-16 sm:pt-20">
         {/* Decorative Constellation / Sparkle Glows */}
         <div className="pointer-events-none absolute -left-20 top-0 h-72 w-72 rounded-full bg-[#F2C92E]/20 blur-3xl" />
         <div className="pointer-events-none absolute -right-20 top-6 h-80 w-80 rounded-full bg-[#1E2B8F]/15 blur-3xl" />
@@ -570,7 +697,7 @@ export default function HomePage({ onOpenEnquiry }) {
 
         {/* Full-Width Edge-to-Edge Mosaic Grid */}
         <div className="relative z-10 mt-10 w-full">
-          <div className="grid w-full grid-cols-2 gap-2 sm:gap-2.5 md:grid-cols-5 md:grid-rows-2">
+          <div className="grid w-full grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-5 md:grid-rows-2">
             {/* Tile 1: Royal Blue Highlight Card */}
             <div className="flex flex-col justify-between bg-[#1E2B8F] p-5 text-white sm:p-6">
               <div className="flex gap-1 text-[#F2C92E]">
@@ -606,7 +733,7 @@ export default function HomePage({ onOpenEnquiry }) {
             {/* Tile 3: Tall Center Feature Photo (Spans 2 rows on desktop) */}
             <Link
               to="/gallery"
-              className="group relative col-span-2 aspect-[16/10] overflow-hidden bg-white md:col-span-1 md:row-span-2 md:aspect-auto"
+              className="group relative aspect-[16/10] overflow-hidden bg-white sm:col-span-2 md:col-span-1 md:row-span-2 md:aspect-auto"
             >
               <img
                 src="/images/stem-workshop.jpg"
@@ -722,7 +849,7 @@ export default function HomePage({ onOpenEnquiry }) {
       </section>
 
       {/* 8. INSTITUTIONAL PARTNERSHIP CTA */}
-      <section className="bg-[#F7F9FF] py-16">
+      <section className="reveal-on-scroll bg-[#F7F9FF] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-[2.25rem] bg-[#1E2B8F] px-6 py-12 text-white shadow-xl sm:px-12 sm:py-16">
             <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
