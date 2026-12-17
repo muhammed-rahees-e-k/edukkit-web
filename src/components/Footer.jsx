@@ -9,13 +9,11 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
-            <div className="inline-block rounded-2xl bg-[#F7F9FF] px-3.5 py-2 shadow-sm">
-              <img
-                src="/edukkit-logo.png"
-                alt="Edukkit Logo"
-                className="h-9 w-auto object-contain"
-              />
-            </div>
+            <img
+              src="/edukkit-logo.png"
+              alt="Edukkit Logo"
+              className="h-10 w-auto object-contain"
+            />
             <p className="text-sm leading-relaxed text-[#F7F9FF]/80">
               <strong className="text-[#F2C92E]">Edukkit — Education with Kit.</strong>{" "}
               Practical STEM learning through electronics, robotics, Arduino, IoT DIY kits,
