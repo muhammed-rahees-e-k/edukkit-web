@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { MessageCircle } from "lucide-react";
+import { ArrowUp, MessageCircle } from "lucide-react";
 import { LanguageProvider } from "./context/LanguageContext";
 import { buildWhatsAppUrl } from "./data/edukkitData";
 import Navbar from "./components/Navbar";
@@ -58,6 +58,32 @@ function ScrollRevealObserver({ ready }) {
   return null;
 }
 
+function BackToTopButton() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setVisible(window.scrollY > 160);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <button
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label="Scroll to top"
+      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1E2B8F]/15 bg-[#F2C92E] text-[#11194A] shadow-lg transition hover:scale-105 hover:bg-[#e3b91f]"
+    >
+      <ArrowUp className="h-4 w-4 stroke-[2.5]" />
+    </button>
+  );
+}
+
 export default function App() {
   const [loading, setLoading] = useState(true);
   const [enquiryState, setEnquiryState] = useState({
@@ -102,17 +128,20 @@ export default function App() {
 
           <Footer />
 
-          {/* Floating WhatsApp Quick Action */}
-          <a
-            href={buildWhatsAppUrl("Hello Edukkit! I would like to enquire about your kits and programs.")}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Chat with Edukkit on WhatsApp"
-            className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-[#1E2B8F] px-4 py-3 text-xs font-bold text-[#F7F9FF] shadow-lg transition hover:scale-105 hover:bg-[#2A3BB5]"
-          >
-            <MessageCircle className="h-4 w-4 text-[#F2C92E]" />
-            <span className="hidden sm:inline">WhatsApp Us</span>
-          </a>
+          {/* Floating Quick Actions */}
+          <div className="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5">
+            <BackToTopButton />
+            <a
+              href={buildWhatsAppUrl("Hello Edukkit! I would like to enquire about your kits and programs.")}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Chat with Edukkit on WhatsApp"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1E2B8F] px-4 py-3 text-xs font-bold text-[#F7F9FF] shadow-lg transition hover:scale-105 hover:bg-[#2A3BB5]"
+            >
+              <MessageCircle className="h-4 w-4 text-[#F2C92E]" />
+              <span className="hidden sm:inline">WhatsApp Us</span>
+            </a>
+          </div>
 
           <EnquiryModal
             isOpen={enquiryState.isOpen}

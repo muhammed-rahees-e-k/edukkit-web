@@ -716,7 +716,7 @@ export default function HomePage({ onOpenEnquiry }) {
 
             {/* Tile 2: Hero Kit Photo */}
             <Link
-              to="/products/electronics-explorer-kit"
+              to="/products"
               className="group relative aspect-square overflow-hidden bg-white md:aspect-auto"
             >
               <img
@@ -767,7 +767,7 @@ export default function HomePage({ onOpenEnquiry }) {
 
             {/* Tile 5: Robotics Rover Photo */}
             <Link
-              to="/products/smart-rover-robotics-kit"
+              to="/products"
               className="group relative aspect-square overflow-hidden bg-white md:aspect-auto"
             >
               <img
@@ -783,7 +783,7 @@ export default function HomePage({ onOpenEnquiry }) {
 
             {/* Tile 6: IoT Kit Photo */}
             <Link
-              to="/products/iot-smart-home-kit"
+              to="/products"
               className="group relative aspect-square overflow-hidden bg-white md:aspect-auto"
             >
               <img

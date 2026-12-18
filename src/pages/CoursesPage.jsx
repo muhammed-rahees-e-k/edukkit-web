@@ -4,7 +4,7 @@ import { COURSES } from "../data/edukkitData";
 
 export default function CoursesPage({ onOpenEnquiry }) {
   const [levelFilter, setLevelFilter] = useState("All");
-  const levels = ["All", "Beginner", "Intermediate", "Advanced"];
+  const levels = ["All", "Basic", "Foundation", "Intermediate", "Advanced"];
 
   const filtered =
     levelFilter === "All"
