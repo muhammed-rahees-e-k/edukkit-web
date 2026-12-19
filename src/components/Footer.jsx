@@ -59,7 +59,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/gallery" className="hover:text-white">
-                  Projects & Gallery
+                  Gallery
                 </Link>
               </li>
             </ul>
@@ -74,11 +74,6 @@ export default function Footer() {
               <li>
                 <Link to="/about" className="hover:text-white">
                   About Edukkit
-                </Link>
-              </li>
-              <li>
-                <Link to="/blog" className="hover:text-white">
-                  Blog & Resources
                 </Link>
               </li>
               <li>

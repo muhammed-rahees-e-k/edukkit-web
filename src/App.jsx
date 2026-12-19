@@ -16,7 +16,6 @@ import WorkshopsPage from "./pages/WorkshopsPage";
 import ServicesPage from "./pages/ServicesPage";
 import AboutPage from "./pages/AboutPage";
 import GalleryPage from "./pages/GalleryPage";
-import BlogPage from "./pages/BlogPage";
 import ContactPage from "./pages/ContactPage";
 
 function ScrollToTop() {
@@ -121,7 +120,6 @@ export default function App() {
               <Route path="/services" element={<ServicesPage onOpenEnquiry={openEnquiry} />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
-              <Route path="/blog" element={<BlogPage />} />
               <Route path="/contact" element={<ContactPage />} />
             </Routes>
           </main>

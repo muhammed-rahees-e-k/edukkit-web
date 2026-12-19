@@ -325,7 +325,7 @@ export default function HomePage({ onOpenEnquiry }) {
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                    className="h-full w-full object-cover object-[center_25%] transition duration-500 hover:scale-105"
                   />
                 </div>
                 <div className="mt-3.5 px-1 text-center">

@@ -9,8 +9,7 @@ const NAV_LINKS = [
   { to: "/courses", label: "Courses" },
   { to: "/workshops", label: "Workshops" },
   { to: "/services", label: "Services" },
-  { to: "/gallery", label: "Projects" },
-  { to: "/blog", label: "Resources" },
+  { to: "/gallery", label: "Gallery" },
   { to: "/about", label: "About" },
 ];
 

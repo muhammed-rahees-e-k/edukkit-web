@@ -90,42 +90,42 @@ export const INNOVATION_SHOWCASE = [
     title: "Solderless Circuit Building",
     description:
       "Students wire LEDs, buzzers, and light sensors safely on breadboards to see theory come alive.",
-    image: "/images/hero-kit.jpg",
+    image: "/images/showcase-electronics.jpg",
   },
   {
     id: "robotics-rover-builds",
     title: "Autonomous Robotics Rovers",
     description:
       "Hands-on 4WD chassis assembly, motor driver wiring, and ultrasonic obstacle-avoidance coding.",
-    image: "/images/robotics-kit.jpg",
+    image: "/images/showcase-classroom-build.jpg",
   },
   {
     id: "iot-sensor-nodes",
     title: "IoT & Smart Home Prototyping",
     description:
       "Connecting ESP32 Wi-Fi boards, OLED displays, and climate sensors to real-time dashboards.",
-    image: "/images/iot-kit.jpg",
+    image: "/images/showcase-pcb-prototyping.jpg",
   },
   {
     id: "school-stem-labs",
     title: "School STEM Lab Workbenches",
     description:
       "Organized classroom hardware stations designed for collaborative team builds and workshops.",
-    image: "/images/stem-workshop.jpg",
+    image: "/images/showcase-creative-lab.jpg",
   },
   {
     id: "arduino-coding-camps",
     title: "Arduino & Sensor Bootcamps",
     description:
       "Guided microcontroller programming sessions helping learners bridge software logic with hardware.",
-    image: "/images/hero-kit.jpg",
+    image: "/images/showcase-coding-camp.jpg",
   },
   {
     id: "educator-enablement",
     title: "Educator & Mentor Orientation",
     description:
       "Equipping teachers and lab coordinators with structured guides to lead practical STEM sessions.",
-    image: "/images/stem-workshop.jpg",
+    image: "/images/showcase-workshop-mentor.jpg",
   },
 ];
 
